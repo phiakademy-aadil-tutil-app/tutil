@@ -44,7 +44,7 @@ export async function updateSession(request: NextRequest) {
       if (user) {
         isAuthenticated = true
         // Fetch role from profiles
-        const { data: profile } = await supabase
+        const { data: profile }: { data: any } = await supabase
           .from('profiles')
           .select('role')
           .eq('id', user.id)

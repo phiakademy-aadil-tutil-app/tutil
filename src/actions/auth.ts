@@ -45,7 +45,7 @@ export async function signInWithEmail(formData: FormData) {
   
   const { data: { user } } = await supabase.auth.getUser()
   if (user) {
-    const { data: profile } = await supabase
+    const { data: profile }: { data: any } = await supabase
       .from('profiles')
       .select('role')
       .eq('id', user.id)

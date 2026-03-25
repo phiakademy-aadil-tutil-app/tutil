@@ -36,10 +36,8 @@ export function CreateInstituteDialog() {
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
-      <DialogTrigger asChild>
-        <Button className="bg-sky-500 hover:bg-sky-600 rounded-full px-6">
-          <Plus className="mr-2 h-4 w-4" /> Add Institute
-        </Button>
+      <DialogTrigger className="inline-flex items-center justify-center whitespace-nowrap text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 h-10 bg-sky-500 hover:bg-sky-600 rounded-full px-6 text-white border-0">
+        <Plus className="mr-2 h-4 w-4" /> Add Institute
       </DialogTrigger>
       <DialogContent className="sm:max-w-[425px]">
         <form action={onSubmit}>

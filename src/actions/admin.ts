@@ -24,12 +24,12 @@ export async function createCourse(formData: FormData) {
         const { data: { user } } = await supabase.auth.getUser()
         if (!user) return { error: "Unauthorized" }
 
-        const { data: institute } = await supabase.from('institutes').select('id').eq('admin_id', user.id).single()
+        const { data: institute }: { data: any } = await supabase.from('institutes').select('id').eq('admin_id', user.id).single()
         if (!institute) return { error: "No associate institute found for this admin." }
         instituteId = institute.id
      } else {
         // Find ANY institute for dev testing convenience
-        const { data: institute } = await supabase.from('institutes').select('id').limit(1).single()
+        const { data: institute }: { data: any } = await supabase.from('institutes').select('id').limit(1).single()
         if (institute) instituteId = institute.id
      }
 

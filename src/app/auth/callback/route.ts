@@ -17,7 +17,7 @@ export async function GET(request: Request) {
       const { data: { user } } = await supabase.auth.getUser()
       if (user) {
         // Fetch user role
-        const { data: profile } = await supabase
+        const { data: profile }: { data: any } = await supabase
           .from('profiles')
           .select('role')
           .eq('id', user.id)

@@ -27,7 +27,7 @@ export default async function DashboardLayout({ children }: { children: ReactNod
       redirect('/login')
     }
 
-    const { data: profile } = await supabase
+    const { data: profile }: { data: any } = await supabase
       .from('profiles')
       .select('role')
       .eq('id', user.id)
