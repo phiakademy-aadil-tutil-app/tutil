@@ -16,10 +16,12 @@ import { Label } from "@/components/ui/label"
 import { createInstitute } from "@/actions/institutes"
 import { toast } from "sonner"
 import { Plus, Loader2 } from "lucide-react"
+import { useRouter } from "next/navigation"
 
 export function CreateInstituteDialog() {
   const [open, setOpen] = useState(false)
   const [isLoading, setIsLoading] = useState(false)
+  const router = useRouter()
 
   async function onSubmit(formData: FormData) {
     setIsLoading(true)
@@ -31,6 +33,9 @@ export function CreateInstituteDialog() {
     } else {
       toast.success("Institute created successfully")
       setOpen(false)
+      setTimeout(() => {
+        router.refresh()
+      }, 100)
     }
   }
 

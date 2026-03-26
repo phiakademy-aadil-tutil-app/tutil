@@ -1,5 +1,8 @@
 import { createClient } from "@/lib/supabase/server"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
+import { CreateAdminDialog } from "./create-admin-dialog"
+import { EditAdminDialog } from "./edit-admin-dialog"
+import { DeleteAdminDialog } from "./delete-admin-dialog"
 
 export default async function AdminsPage() {
   const supabase = await createClient()
@@ -11,9 +14,12 @@ export default async function AdminsPage() {
 
   return (
     <div className="space-y-6">
-      <div>
-        <h1 className="text-3xl font-bold tracking-tight">Admin Users</h1>
-        <p className="text-slate-500 dark:text-slate-400">View and manage institute administrators.</p>
+      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+        <div>
+          <h1 className="text-3xl font-bold tracking-tight">Admin Users</h1>
+          <p className="text-slate-500 dark:text-slate-400">View and manage institute administrators.</p>
+        </div>
+        <CreateAdminDialog />
       </div>
 
       <div className="bg-white dark:bg-slate-900 rounded-xl shadow-sm border border-slate-100 dark:border-slate-800 p-4">
@@ -25,6 +31,7 @@ export default async function AdminsPage() {
                 <TableHead>Email</TableHead>
                 <TableHead>Phone</TableHead>
                 <TableHead>Role</TableHead>
+                <TableHead className="w-[100px]">Actions</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -32,7 +39,7 @@ export default async function AdminsPage() {
                 <TableRow key={admin.id}>
                   <TableCell className="font-medium">
                     {admin.name}
-                    <div className="text-xs text-slate-400 font-normal mt-1">{admin.id}</div>
+                    <div className="text-xs text-slate-400 font-normal mt-1 truncate max-w-[150px]">{admin.id}</div>
                   </TableCell>
                   <TableCell className="text-slate-600 dark:text-slate-400">{admin.email || '—'}</TableCell>
                   <TableCell className="text-slate-600 dark:text-slate-400">{admin.phone || '—'}</TableCell>
@@ -41,11 +48,17 @@ export default async function AdminsPage() {
                       {admin.role}
                     </span>
                   </TableCell>
+                  <TableCell>
+                    <div className="flex items-center gap-2">
+                      <EditAdminDialog admin={admin} />
+                      <DeleteAdminDialog admin={admin} />
+                    </div>
+                  </TableCell>
                 </TableRow>
               ))}
               {(!admins || admins.length === 0) && (
                 <TableRow>
-                  <TableCell colSpan={4} className="text-center text-slate-500 py-8">
+                  <TableCell colSpan={5} className="text-center text-slate-500 py-8">
                     No administrators found in the database.
                   </TableCell>
                 </TableRow>

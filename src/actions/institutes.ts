@@ -8,6 +8,17 @@ export async function createInstitute(formData: FormData) {
   const name = formData.get("name") as string
   const address = formData.get("address") as string
   const admin_id = formData.get("admin_id") as string
+
+  // Check for duplicates
+  const { data: existing } = await supabase
+    .from('institutes')
+    .select('id')
+    .ilike('name', name)
+    .single()
+
+  if (existing) {
+    return { error: 'An institute with this name already exists.' }
+  }
   
   const { error } = await supabase.from('institutes').insert({
     name,
@@ -16,7 +27,10 @@ export async function createInstitute(formData: FormData) {
   })
 
   if (error) return { error: error.message }
+  
   revalidatePath('/superadmin')
+  revalidatePath('/', 'layout')
+  
   return { success: true }
 }
 
